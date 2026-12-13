@@ -1,0 +1,388 @@
+/* ============================================================
+   CONZEX · default-page/main.css
+   Light glassmorphism · Animated background · All status pages
+   Host at: https://cdn.conzex.com/default-page/main.css
+   ============================================================ */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+               'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #eef1f7 0%, #f6f2fa 55%, #fdf7f4 100%);
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND — visibly moving orbs + drifting shimmer
+   ============================================================ */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Base orb */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: floatOrb 18s ease-in-out infinite alternate;
+  backface-visibility: hidden;
+}
+
+/* Each orb has its own size, position, color, and animation timing */
+.bg-orb.orb-1 {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle at 30% 30%, #ffd6e0 0%, #ffb8cc 60%, transparent 100%);
+  animation-duration: 22s;
+  animation-name: floatOrb1;
+}
+
+.bg-orb.orb-2 {
+  width: 560px;
+  height: 560px;
+  bottom: -180px;
+  right: -140px;
+  background: radial-gradient(circle at 40% 40%, #c9e2ff 0%, #a8cbff 60%, transparent 100%);
+  animation-duration: 26s;
+  animation-delay: -6s;
+  animation-name: floatOrb2;
+}
+
+.bg-orb.orb-3 {
+  width: 380px;
+  height: 380px;
+  top: 40%;
+  left: 55%;
+  background: radial-gradient(circle at 50% 50%, #e6d9ff 0%, #d0bcff 65%, transparent 100%);
+  animation-duration: 20s;
+  animation-delay: -10s;
+  animation-name: floatOrb3;
+}
+
+.bg-orb.orb-4 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  right: 20%;
+  background: radial-gradient(circle at 50% 50%, #d4f7e8 0%, #b0ecd4 65%, transparent 100%);
+  animation-duration: 24s;
+  animation-delay: -3s;
+  animation-name: floatOrb4;
+}
+
+.bg-orb.orb-5 {
+  width: 340px;
+  height: 340px;
+  bottom: 10%;
+  left: 15%;
+  background: radial-gradient(circle at 50% 50%, #ffe9c7 0%, #ffdba8 60%, transparent 100%);
+  animation-duration: 28s;
+  animation-delay: -14s;
+  animation-name: floatOrb5;
+}
+
+/* Distinct, larger-movement keyframes per orb */
+@keyframes floatOrb1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  25%  { transform: translate3d(60px, -40px, 0) scale(1.08); }
+  50%  { transform: translate3d(-20px, 50px, 0) scale(0.94); }
+  75%  { transform: translate3d(-50px, -30px, 0) scale(1.05); }
+  100% { transform: translate3d(30px, 20px, 0) scale(1.02); }
+}
+
+@keyframes floatOrb2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  25%  { transform: translate3d(-70px, 40px, 0) scale(1.07); }
+  50%  { transform: translate3d(30px, -60px, 0) scale(0.95); }
+  75%  { transform: translate3d(60px, 30px, 0) scale(1.04); }
+  100% { transform: translate3d(-40px, -20px, 0) scale(1.01); }
+}
+
+@keyframes floatOrb3 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  25%  { transform: translate3d(50px, 60px, 0) scale(1.06); }
+  50%  { transform: translate3d(-60px, -30px, 0) scale(0.93); }
+  75%  { transform: translate3d(30px, -50px, 0) scale(1.07); }
+  100% { transform: translate3d(-30px, 40px, 0) scale(1.02); }
+}
+
+@keyframes floatOrb4 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  25%  { transform: translate3d(-40px, -60px, 0) scale(1.05); }
+  50%  { transform: translate3d(60px, 30px, 0) scale(0.96); }
+  75%  { transform: translate3d(-50px, 50px, 0) scale(1.08); }
+  100% { transform: translate3d(40px, -30px, 0) scale(1.01); }
+}
+
+@keyframes floatOrb5 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  25%  { transform: translate3d(70px, 30px, 0) scale(1.06); }
+  50%  { transform: translate3d(-40px, -70px, 0) scale(0.94); }
+  75%  { transform: translate3d(-60px, 40px, 0) scale(1.05); }
+  100% { transform: translate3d(30px, -50px, 0) scale(1.02); }
+}
+
+/* Rotating shimmer — drifts behind everything */
+.bg-shimmer {
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.22) 60deg,
+    transparent 120deg,
+    transparent 240deg,
+    rgba(255, 255, 255, 0.16) 300deg,
+    transparent 360deg
+  );
+  animation: rotateShimmer 40s linear infinite;
+  opacity: 0.45;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes rotateShimmer {
+  to { transform: rotate(360deg); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb,
+  .bg-shimmer {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   GLASS CARD
+   ============================================================ */
+.glass-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-radius: 3rem;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.18),
+              0 12px 24px -8px rgba(0, 0, 0, 0.06),
+              inset 0 1px 1px rgba(255, 255, 255, 0.9),
+              inset 0 -1px 1px rgba(0, 0, 0, 0.02);
+  width: 100%;
+  max-width: 720px;
+  padding: 3rem 2rem 2.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  animation: cardRise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3rem;
+  background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.7) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 80%;
+  height: 180%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 65%);
+  transform: rotate(30deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+/* ============================================================
+   ICON
+   ============================================================ */
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.12),
+              inset 0 1px 8px rgba(255, 255, 255, 1);
+  margin-bottom: 0.6rem;
+  position: relative;
+  flex-shrink: 0;
+  animation: iconPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes iconPop {
+  0%   { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.icon-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 42px;
+  background: radial-gradient(circle, var(--icon-glow, rgba(255, 190, 180, 0.5)) 0%, transparent 70%);
+  filter: blur(14px);
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.icon {
+  font-size: 54px;
+  line-height: 1;
+  user-select: none;
+  display: inline-block;
+  color: var(--icon-color, #c0392b);
+  text-shadow: 0 2px 12px var(--icon-shadow, rgba(220, 60, 60, 0.25));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+/* ============================================================
+   TITLE & DESCRIPTION
+   ============================================================ */
+.title {
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.2rem 0;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #1e293b 0%, #3b2f5c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.desc {
+  font-size: 17px;
+  color: #3a4a5e;
+  max-width: 480px;
+  margin: 0 auto 0.4rem;
+  line-height: 1.6;
+  font-weight: 400;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.01em;
+}
+
+/* Links inside descriptions (support links, contact links, etc.) */
+.desc a,
+#dynamicProviderLink {
+  color: #2b6cb0;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted #2b6cb0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.desc a:hover,
+#dynamicProviderLink:hover {
+  border-bottom-color: transparent;
+  color: #1e4e8c;
+}
+
+/* ============================================================
+   TONE MODIFIERS — set on .icon-wrapper via JS or class
+   ============================================================ */
+.tone-red {
+  --icon-color: #c0392b;
+  --icon-shadow: rgba(220, 60, 60, 0.25);
+  --icon-glow: rgba(255, 150, 140, 0.55);
+}
+
+.tone-amber {
+  --icon-color: #b7791f;
+  --icon-shadow: rgba(200, 150, 20, 0.25);
+  --icon-glow: rgba(255, 210, 140, 0.55);
+}
+
+.tone-blue {
+  --icon-color: #2b6cb0;
+  --icon-shadow: rgba(60, 120, 220, 0.25);
+  --icon-glow: rgba(150, 190, 255, 0.55);
+}
+
+.tone-purple {
+  --icon-color: #6b46c1;
+  --icon-shadow: rgba(130, 90, 220, 0.25);
+  --icon-glow: rgba(200, 170, 255, 0.55);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .glass-card {
+    padding: 2rem 1.5rem 1.8rem;
+    border-radius: 2.2rem;
+  }
+  .title { font-size: 32px; }
+  .icon-wrapper { width: 88px; height: 88px; border-radius: 30px; }
+  .icon { font-size: 46px; }
+  .desc { font-size: 16px; max-width: 90%; }
+  .bg-orb { filter: blur(50px); opacity: 0.45; }
+}
+
+@media (max-width: 400px) {
+  .glass-card {
+    padding: 1.8rem 1.2rem 1.6rem;
+    border-radius: 1.8rem;
+  }
+  .title { font-size: 27px; }
+  .icon-wrapper { width: 78px; height: 78px; border-radius: 26px; }
+  .icon { font-size: 40px; }
+  .desc { font-size: 15px; }
+}
