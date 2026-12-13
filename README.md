@@ -58,9 +58,9 @@ The **Connection Selection** page is the exception: it is cPanel's own redirect 
 
 ### cPanel system page
 
-| File | Purpose |
-|------|---------|
-| `connection-selection.html` | cPanel's "Connection Selection" redirect screen — auto-detects which network route reaches cPanel, with a manual fallback. Rebuilt to match the glass theme. |
+| # | File | Title | Icons (Phosphor) | Tone |
+|---|------|-------|------------------|------|
+| 21 | `connection-selection.html` | Connection Selection | `ph-lightning` (direct) · `ph-shield-check` (proxy) | blue + purple |
 
 ---
 
