@@ -1,27 +1,37 @@
 # CONZEX · Status Pages
 
-Light glassmorphism status pages for all HTTP errors and site states.
+Light glassmorphism status pages for all HTTP errors and site states, plus the cPanel Connection Selection screen — all sharing one stylesheet.
 
-Hosted CSS: **`https://cdn.conzex.com/default-page/main.css`**
-Icon library: **Phosphor Icons** (`https://unpkg.com/@phosphor-icons/web@2.1.1`)
-Font stack: **SF Pro / system-ui** (Apple-style)
+| | |
+|---|---|
+| **Shared CSS** | `https://cdn.conzex.com/default-page/main.css` |
+| **Icon library** | [Phosphor Icons](https://phosphoricons.com) · `https://unpkg.com/@phosphor-icons/web@2.1.1` |
+| **Font stack** | SF Pro / system-ui (Apple-style) |
+| **Theme** | Light glassmorphism · animated pastel background |
+| **Pages** | 20 status pages + 1 cPanel system page |
+| **JS required** | None for status pages · cPanel polling JS for Connection Selection |
 
 ---
 
 ## 1. Overview
 
-Every page is a **standalone `.html` file** that:
+Every status page is a **standalone `.html` file** that:
 
 - Loads only one shared stylesheet (`main.css`) — no inline `<style>` blocks
 - Loads Phosphor Icons from unpkg
-- Uses the same DOM structure (`.bg-scene`, `.glass-card`, `.content`, `.icon-wrapper`, `.title`, `.desc`)
-- Renders correctly on mobile (media queries at `640px` and `400px` in `main.css`)
+- Uses the same DOM skeleton (`.bg-scene`, `.glass-card`, `.content`, `.icon-wrapper`, `.title`, `.desc`)
+- Renders correctly on mobile (media queries at `640px` and `400px`)
+- Contains **no branding, footer, copyright, or privacy link**
 
-No JavaScript is required. No build step. No external images (everything is CSS gradients + SVG icons).
+No build step. No external images (everything is CSS gradients + SVG icons).
+
+The **Connection Selection** page is the exception: it is cPanel's own redirect template, so it keeps cPanel's Template Toolkit tags and iframe-polling JavaScript, and adds a small page-specific `<style>` block for its two-option layout.
 
 ---
 
 ## 2. File List
+
+### Status pages
 
 | # | File | Title | Icon (Phosphor) | Tone |
 |---|------|-------|-----------------|------|
@@ -46,11 +56,17 @@ No JavaScript is required. No build step. No external images (everything is CSS 
 | 19 | `website-moved.html` | Website Moved | `ph-arrow-square-out` | blue |
 | 20 | `website-not-available.html` | Website Not Available | `ph-globe-slash` | red |
 
+### cPanel system page
+
+| File | Purpose |
+|------|---------|
+| `connection-selection.html` | cPanel's "Connection Selection" redirect screen — auto-detects which network route reaches cPanel, with a manual fallback. Rebuilt to match the glass theme. |
+
 ---
 
-## 3. Standard Page Template
+## 3. Standard Status Page Template
 
-Every page follows this exact structure. Copy it and change only the four lines marked `← CHANGE`.
+Copy this and change only the four lines marked `← CHANGE`.
 
 ```html
 <!DOCTYPE html>
