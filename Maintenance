@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Maintenance · CONZEX</title>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="https://cdn.conzex.com/default-page/main.css">
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-shimmer"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-orb orb-4"></div>
+    <div class="bg-orb orb-5"></div>
+  </div>
+  <div class="glass-card" role="main" aria-live="polite">
+    <div class="content">
+      <div class="icon-wrapper tone-amber">
+        <i class="icon ph ph-gear-six" aria-hidden="true"></i>
+      </div>
+      <h1 class="title">Maintenance</h1>
+      <p class="desc">We're performing scheduled maintenance. We'll be back online shortly.</p>
+    </div>
+  </div>
+</body>
+</html>
