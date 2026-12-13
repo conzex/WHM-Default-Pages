@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Connection Selection · CONZEX</title>
+
+  <!-- Apple-style smooth icons (Phosphor) -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <!-- Shared glassmorphism stylesheet -->
+  <link rel="stylesheet" href="https://cdn.conzex.com/default-page/main.css">
+
+  <!-- Page-specific styles: two-option layout + status bar -->
+  <style>
+    /* Card needs to be wider for two side-by-side options */
+    .glass-card { max-width: 860px; }
+
+    /* ---- Connection status bar (top of card) ---- */
+    .connect-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.9),
+                  0 6px 16px -8px rgba(0, 0, 0, 0.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 14px;
+      color: #3a4a5e;
+      font-weight: 500;
+    }
+
+    .connect-bar .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .connect-bar .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      flex-shrink: 0;
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(0.82); opacity: 0.7; }
+    }
+
+    .connect-bar .status-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .connect-bar .status-label b {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .connect-bar .trying {
+      font-size: 12.5px;
+      color: #64748b;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .connect-bar .trying span {
+      font-weight: 600;
+      color: #2b6cb0;
+    }
+
+    /* ---- Two-option grid ---- */
+    .connect-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 1.4rem 1.1rem 1.2rem;
+      border-radius: 1.6rem;
+      background: rgba(255, 255, 255, 0.40);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.12),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      min-height: 220px;
+      transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 18px 35px -14px rgba(0, 0, 0, 0.16),
+                  inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+
+    .option .opt-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 1px 5px rgba(255, 255, 255, 1),
+                  0 8px 20px -10px rgba(0, 0, 0, 0.12);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .option .opt-icon::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 24px;
+      background: radial-gradient(circle, var(--opt-glow, rgba(150,190,255,.5)) 0%, transparent 70%);
+      filter: blur(10px);
+      z-index: -1;
+      opacity: 0.85;
+    }
+
+    .option .opt-icon i {
+      font-size: 30px;
+      color: var(--opt-color, #2b6cb0);
+      text-shadow: 0 2px 8px var(--opt-shadow, rgba(60,120,220,.25));
+    }
+
+    .option h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .option p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .option .opt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #2b6cb0 0%, #1e4e8c 100%);
+      box-shadow: 0 8px 20px -8px rgba(43, 108, 176, 0.55),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .option .opt-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 26px -10px rgba(43, 108, 176, 0.65),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .option .opt-btn:active { transform: translateY(0) scale(0.98); }
+
+    .option.proxy .opt-btn {
+      background: linear-gradient(135deg, #6b46c1 0%, #4c2c9e 100%);
+      box-shadow: 0 8px 20px -8px rgba(107, 70, 193, 0.55),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .option.proxy .opt-btn:hover {
+      box-shadow: 0 12px 26px -10px rgba(107, 70, 193, 0.65),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .option.direct {
+      --opt-color: #2b6cb0;
+      --opt-shadow: rgba(60, 120, 220, 0.25);
+      --opt-glow: rgba(150, 190, 255, 0.55);
+    }
+
+    .option.proxy {
+      --opt-color: #6b46c1;
+      --opt-shadow: rgba(130, 90, 220, 0.25);
+      --opt-glow: rgba(200, 170, 255, 0.55);
+    }
+
+    /* Responsive: stack options on small screens */
+    @media (max-width: 640px) {
+      .connect-options { grid-template-columns: 1fr; }
+      .connect-bar {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        font-size: 13px;
+        padding: 0.6rem 1rem;
+      }
+      .option { min-height: auto; padding: 1.2rem 1rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Animated background ===== -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-shimmer"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-orb orb-4"></div>
+    <div class="bg-orb orb-5"></div>
+  </div>
+
+  <!-- ===== Hidden iframes used by cPanel's connection test ===== -->
+  <iframe sandbox="allow-same-origin allow-scripts allow-top-navigation"
+          id="preferredMethod"
+          src="[% data.preferredMethod_test_url FILTER html %]"
+          style="display:none;"></iframe>
+  <iframe sandbox="allow-same-origin allow-scripts allow-top-navigation"
+          id="nonsecureMethod"
+          src="about:blank" style="display:none;"></iframe>
+  <iframe sandbox="allow-same-origin allow-scripts allow-top-navigation"
+          id="proxyMethod"
+          src="about:blank" style="display:none;"></iframe>
+  <iframe sandbox="allow-same-origin allow-scripts allow-top-navigation"
+          id="nonsecureProxyMethod"
+          src="about:blank" style="display:none;"></iframe>
+
+  <!-- ===== Glass card ===== -->
+  <div class="glass-card" role="main" aria-live="polite">
+    <div class="content">
+
+      <!-- Connection status bar -->
+      <div class="connect-bar">
+        <span class="status-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">
+            <b>cPanel®</b> is connecting
+            <span id="statusBox"> ....</span>
+          </span>
+        </span>
+        <span class="trying">
+          trying: <span id="connectmethodname">preferred</span>
+        </span>
+      </div>
+
+      <!-- Two connection options -->
+      <div class="connect-options">
+
+        <!-- Direct connection -->
+        <div class="option direct">
+          <div class="opt-icon">
+            <i class="ph ph-lightning" aria-hidden="true"></i>
+          </div>
+          <h3>Direct Connection</h3>
+          <p>If you are not behind a firewall that blocks port
+             <b>[% data.port FILTER html %]</b>.</p>
+          <a href="[% data.preferredMethod_redirect_url FILTER html %]" class="opt-btn">
+            Enter Here
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Proxy connection -->
+        <div class="option proxy">
+          <div class="opt-icon">
+            <i class="ph ph-shield-check" aria-hidden="true"></i>
+          </div>
+          <h3>Behind a Firewall</h3>
+          <p>If you cannot connect to port
+             <b>[% data.port FILTER html %]</b>.</p>
+          <a href="[% data.proxyMethod_redirect_url FILTER html %]" class="opt-btn">
+            Enter Here
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== cPanel connection-test logic (unchanged) ===== -->
+  <script type="text/javascript">
+
+    var counter = 0;
+    var poll_counter = 0;
+    var statusBoxEl = document.getElementById('statusBox');
+    var connectmethodEl = document.getElementById('connectmethodname');
+
+    var searchiFrames = {
+      'preferredMethod': {
+        'available': 1,
+        'active': 1,
+        'name': 'preferred',
+        'timeout': 6,
+        'element': document.getElementById('preferredMethod'),
+        'test_url': [% data.json_preferredMethod_test_url %],
+        'redirect_url': [% data.json_preferredMethod_redirect_url %]
+      },
+      'proxyMethod': {
+        'available': 1,
+        'active': 0,
+        'name': 'proxy',
+        'timeout': 6,
+        'element': document.getElementById('proxyMethod'),
+        'test_url': [% data.json_proxyMethod_test_url %],
+        'redirect_url': [% data.json_proxyMethod_redirect_url %]
+      },
+      'nonsecureMethod': {
+        'available': 1,
+        'active': 0,
+        'name': 'nonsecure',
+        'timeout': 6,
+        'element': document.getElementById('nonsecureMethod'),
+        'test_url': [% data.json_nonsecureMethod_test_url %],
+        'redirect_url': [% data.json_nonsecureMethod_redirect_url %]
+      },
+      'nonsecureProxyMethod': {
+        'available': 1,
+        'active': 0,
+        'name': 'nonsecure proxy',
+        'timeout': 6,
+        'element': document.getElementById('nonsecureProxyMethod'),
+        'test_url': [% data.json_nonsecureProxyMethod_test_url %],
+        'redirect_url': [% data.json_nonsecureProxyMethod_redirect_url %]
+      }
+    };
+
+    if (searchiFrames['preferredMethod'].test_url === searchiFrames['nonsecureMethod'].test_url) {
+      delete searchiFrames['nonsecureMethod'];
+    }
+    if (searchiFrames['proxyMethod'].test_url === searchiFrames['nonsecureProxyMethod'].test_url) {
+      delete searchiFrames['nonsecureProxyMethod'];
+    }
+
+    function poll_iframes() {
+      poll_counter++;
+      var methods_checked = 0;
+
+      for (var searchmethod in searchiFrames) {
+        if (searchiFrames.hasOwnProperty(searchmethod)) {
+          if (searchiFrames[searchmethod].available) {
+            methods_checked++;
+
+            var check_result = false;
+            if (searchiFrames[searchmethod].active === 0) {
+              connectmethodEl.innerHTML = searchiFrames[searchmethod].name;
+              searchiFrames[searchmethod].active = 1;
+              try {
+                searchiFrames[searchmethod].element.src = searchiFrames[searchmethod].test_url;
+              } catch (e) {
+                check_result = { failed: 1 };
+              }
+            }
+
+            check_result = check_result || checkIframeFailed(searchiFrames[searchmethod].element);
+            searchiFrames[searchmethod].timeout--;
+
+            if (check_result.has_cpanel_loader === 1) {
+              window.location.href = searchiFrames[searchmethod].redirect_url;
+              searchiFrames = {};
+              return;
+            }
+
+            if (check_result.failed === 1 || searchiFrames[searchmethod].timeout <= 0) {
+              searchiFrames[searchmethod].active = 0;
+              searchiFrames[searchmethod].available = 0;
+            } else {
+              return;
+            }
+          }
+        }
+      }
+
+      if (methods_checked === 0) {
+        connectmethodEl.innerHTML = 'force preferred';
+        window.location.href = searchiFrames['preferredMethod'].redirect_url;
+        searchiFrames = {};
+      }
+    }
+
+    function checkIframeFailed(iFrameEl) {
+      var iframe_has_cpanel_loader = 0;
+      var iframe_failed = 0;
+      var errHtml;
+
+      try {
+        var iFrameDoc = (iFrameEl.contentDocument || iFrameEl.contentWindow || iFrameEl);
+        if (iFrameDoc.document) { iFrameDoc = iFrameDoc.document; }
+        if (iFrameDoc.innerHTML) { errHtml = iFrameDoc.innerHTML; }
+
+        if (errHtml) {
+          if (errHtml.match(/cPanel Loader/)) {
+            iframe_has_cpanel_loader = 1;
+          } else if (errHtml.match(/(404|connection|not|unavailable)/i)) {
+            iframe_failed = 1;
+          }
+        }
+      } catch (e) {
+        if (e && e.message && e.message.match(/denied/i)) {
+          if (e.name === "SecurityError" && e.message.match(/cross-origin/)) {
+            iframe_failed = 1;
+          } else {
+            iframe_failed = 0;
+          }
+        } else {
+          iframe_failed = 1;
+        }
+      }
+
+      return { 'failed': iframe_failed, 'has_cpanel_loader': iframe_has_cpanel_loader };
+    }
+
+    function updatecount() {
+      var dots = '';
+      counter++;
+      if (counter == 15) { counter = 0; }
+      for (var i = 0; i <= counter; i++) { dots += '.'; }
+      statusBoxEl.innerHTML = dots;
+    }
+
+    if (! [% data.preview %]) {
+      setInterval(poll_iframes, 1000);
+      if (statusBoxEl) { setInterval(updatecount, 80); }
+    }
+
+  </script>
+
+</body>
+</html>
